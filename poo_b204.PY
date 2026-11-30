@@ -14,3 +14,15 @@ print(pc3.nom, pc3.ram)
 
 pc3.ram = 8
 print(pc3.nom, pc3.ram)
+
+"EXO 3"
+
+def declarer_panne(self):
+        self.en_panne = True
+
+    def reparer(self):
+        self.en_panne = False
+pc2.declarer_panne()
+print(pc1.nom, "en panne :", pc1.en_panne)
+print(pc2.nom, "en panne :", pc2.en_panne)
+print(pc3.nom, "en panne :", pc3.en_panne)
