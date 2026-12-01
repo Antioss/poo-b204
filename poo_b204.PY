@@ -20,6 +20,7 @@ class Ordinateur:
         if go <= 0:
             return False
         else:
+            self.ram += go
             return True
 
     def __str__(self):
@@ -28,6 +29,7 @@ class Ordinateur:
             texte = texte + " est en panne"
         return texte
            
+
 
 pc1 = Ordinateur("PC01", 8)
 pc2 = Ordinateur("PC02", 16)
@@ -51,3 +53,21 @@ print(pc3.nom, pc3.est_puissant())
 
 parc = [pc1, pc2, pc3]
 print(pc2)
+
+def nb_en_panne(parc):
+    compteur = 0
+    for pc in parc:
+        if pc.en_panne == True:
+            compteur = compteur + 1
+    return compteur
+
+def plus_puissant(parc):
+    meilleur_pc = parc[0]
+    for pc in parc:
+        if pc.ram > meilleur_pc.ram:
+            meilleur_pc = pc
+    return meilleur_pc
+
+parc = [pc1, pc2, pc3]
+print(nb_en_panne(parc))
+print(plus_puissant(parc))
